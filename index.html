@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Home Screen -->
+        <section id="home" class="screen active">
+            <div class="header">
+                <h1>MyApp</h1>
+                <span>☰</span>
+            </div>
+
+            <div class="hero">
+                <h2>Welcome!</h2>
+                <p>Explore our interactive app prototype.</p>
+                <button onclick="showScreen('features')">
+                    Explore Features
+                </button>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <span>🚀</span>
+                    <h3>Fast</h3>
+                    <p>Simple and responsive design.</p>
+                </div>
+
+                <div class="card">
+                    <span>🎨</span>
+                    <h3>Modern</h3>
+                    <p>Clean and attractive interface.</p>
+                </div>
+
+                <div class="card">
+                    <span>💡</span>
+                    <h3>Interactive</h3>
+                    <p>Clickable prototype interactions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Screen -->
+        <section id="features" class="screen">
+            <div class="header">
+                <button class="back" onclick="showScreen('home')">←</button>
+                <h1>Features</h1>
+            </div>
+
+            <div class="feature-list">
+                <div class="feature" onclick="showScreen('details')">
+                    <span>📱</span>
+                    <div>
+                        <h3>Easy Navigation</h3>
+                        <p>Move between different screens.</p>
+                    </div>
+                    <span>›</span>
+                </div>
+
+                <div class="feature">
+                    <span>✨</span>
+                    <div>
+                        <h3>Animations</h3>
+                        <p>Smooth screen transitions.</p>
+                    </div>
+                    <span>›</span>
+                </div>
+
+                <div class="feature" onclick="showScreen('feedback')">
+                    <span>💬</span>
+                    <div>
+                        <h3>User Feedback</h3>
+                        <p>Test the prototype and provide feedback.</p>
+                    </div>
+                    <span>›</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details Screen -->
+        <section id="details" class="screen">
+            <div class="header">
+                <button class="back" onclick="showScreen('features')">←</button>
+                <h1>Details</h1>
+            </div>
+
+            <div class="details-box">
+                <div class="big-icon">📱</div>
+
+                <h2>Interactive Design</h2>
+
+                <p>
+                    This prototype demonstrates navigation,
+                    animations, clickable buttons and user interaction.
+                </p>
+
+                <button onclick="showScreen('feedback')">
+                    Give Feedback
+                </button>
+            </div>
+        </section>
+
+        <!-- Feedback Screen -->
+        <section id="feedback" class="screen">
+            <div class="header">
+                <button class="back" onclick="showScreen('features')">←</button>
+                <h1>Feedback</h1>
+            </div>
+
+            <div class="feedback-box">
+                <h2>Test the Prototype</h2>
+                <p>Tell us what you think about the design.</p>
+
+                <textarea
+                    id="feedbackText"
+                    placeholder="Write your feedback..."
+                ></textarea>
+
+                <button onclick="submitFeedback()">
+                    Submit Feedback
+                </button>
+
+                <p id="message"></p>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <nav>
+            <button onclick="showScreen('home')">🏠<br>Home</button>
+            <button onclick="showScreen('features')">⭐<br>Features</button>
+            <button onclick="showScreen('feedback')">💬<br>Feedback</button>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
